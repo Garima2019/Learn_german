@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Deutsch Quest – A2 / B1 / B2 German Learning Game</title>
+  <title>Deutsch Quest – German Learning Game (A2–B2)</title>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -13,79 +13,127 @@
       <div class="hud-left">
         <h1 class="logo">Deutsch <span>Quest</span></h1>
       </div>
+      <div class="hud-center">
+        <div class="daily-goal-bar" title="Daily Goal Progress">
+          <div id="daily-goal-fill" class="daily-goal-fill"></div>
+          <span id="daily-goal-text" class="daily-goal-text">0/5</span>
+        </div>
+      </div>
       <div class="hud-right">
-        <div class="stat" title="Level"><span class="stat-icon">⭐</span><span id="stat-level">1</span></div>
-        <div class="stat" title="XP"><span class="stat-icon">✨</span><span id="stat-xp">0</span></div>
-        <div class="stat" title="Streak"><span class="stat-icon">🔥</span><span id="stat-streak">0</span></div>
-        <div class="stat" title="Lives"><span class="stat-icon">❤</span><span id="stat-lives">3</span></div>
-        <button id="btn-reset" class="btn-ghost" title="Reset progress">↺</button>
+        <div class="stat" title="Level"><span class="stat-icon">&#11088;</span><span id="stat-level">1</span></div>
+        <div class="stat" title="XP"><span class="stat-icon">&#10024;</span><span id="stat-xp">0</span></div>
+        <div class="stat" title="Streak Days"><span class="stat-icon">&#128293;</span><span id="stat-streak">0</span></div>
+        <button id="btn-stats" class="btn-icon" title="Dashboard">&#128202;</button>
+        <button id="btn-achievements" class="btn-icon" title="Achievements">&#127942;</button>
+        <button id="btn-settings" class="btn-icon" title="Settings">&#9881;</button>
       </div>
     </header>
 
-    <!-- Home / Mode Selection -->
+    <!-- ==================== HOME SCREEN ==================== -->
     <section id="screen-home" class="screen active">
       <div class="hero">
-        <h2>Willkommen! 🇩🇪</h2>
-        <p class="subtitle">Sharpen your German from A2 to B2 through quick, focused challenges.</p>
+        <h2>Willkommen!</h2>
+        <p class="subtitle">Master German from A2 to B2 through focused, adaptive challenges.</p>
+        <div class="hero-badges">
+          <span class="badge badge-level" id="home-level-badge">Level 1</span>
+          <span class="badge badge-xp" id="home-xp-badge">0 XP</span>
+          <span class="badge badge-streak" id="home-streak-badge">0 day streak</span>
+        </div>
       </div>
 
       <div class="level-picker">
-        <label>Choose your level:</label>
+        <label>CEFR Level:</label>
         <div class="level-buttons">
-          <button class="level-btn" data-level="A2">A2 – Elementary</button>
-          <button class="level-btn active" data-level="B1">B1 – Intermediate</button>
-          <button class="level-btn" data-level="B2">B2 – Upper-Intermediate</button>
+          <button class="level-btn" data-level="A2">A2</button>
+          <button class="level-btn active" data-level="B1">B1</button>
+          <button class="level-btn" data-level="B2">B2</button>
         </div>
       </div>
 
       <div class="mode-grid">
         <button class="mode-card" data-mode="vocab">
-          <div class="mode-icon">📚</div>
+          <div class="mode-icon">&#128218;</div>
           <h3>Vocabulary</h3>
-          <p>Translate words from English to German.</p>
+          <p>English to German translations</p>
+          <span class="mode-badge" id="badge-vocab">0 mastered</span>
         </button>
         <button class="mode-card" data-mode="articles">
-          <div class="mode-icon">🏷️</div>
+          <div class="mode-icon">&#127991;</div>
           <h3>Articles</h3>
-          <p>der, die or das? Master noun genders.</p>
+          <p>der, die, or das?</p>
+          <span class="mode-badge" id="badge-articles">0 mastered</span>
         </button>
         <button class="mode-card" data-mode="conjugation">
-          <div class="mode-icon">🔧</div>
-          <h3>Verb Conjugation</h3>
-          <p>Conjugate verbs across tenses & persons.</p>
+          <div class="mode-icon">&#128295;</div>
+          <h3>Conjugation</h3>
+          <p>Verb forms across tenses</p>
+          <span class="mode-badge" id="badge-conjugation">0 mastered</span>
         </button>
         <button class="mode-card" data-mode="cloze">
-          <div class="mode-icon">✍️</div>
+          <div class="mode-icon">&#9999;</div>
           <h3>Fill the Gap</h3>
-          <p>Complete sentences with the right word.</p>
+          <p>Complete sentences correctly</p>
+          <span class="mode-badge" id="badge-cloze">0 mastered</span>
         </button>
         <button class="mode-card" data-mode="sentence">
-          <div class="mode-icon">🧩</div>
+          <div class="mode-icon">&#129513;</div>
           <h3>Sentence Builder</h3>
-          <p>Arrange words to form correct sentences.</p>
+          <p>Arrange words in correct order</p>
+          <span class="mode-badge" id="badge-sentence">0 mastered</span>
         </button>
-        <button class="mode-card" data-mode="mixed">
-          <div class="mode-icon">🎲</div>
+        <button class="mode-card" data-mode="matching">
+          <div class="mode-icon">&#128279;</div>
+          <h3>Matching Pairs</h3>
+          <p>Match German with English</p>
+          <span class="mode-badge" id="badge-matching">New!</span>
+        </button>
+        <button class="mode-card" data-mode="listening">
+          <div class="mode-icon">&#127911;</div>
+          <h3>Listening</h3>
+          <p>Hear and identify words</p>
+          <span class="mode-badge" id="badge-listening">New!</span>
+        </button>
+        <button class="mode-card" data-mode="timed">
+          <div class="mode-icon">&#9201;</div>
+          <h3>Speed Round</h3>
+          <p>Answer before time runs out!</p>
+          <span class="mode-badge" id="badge-timed">New!</span>
+        </button>
+        <button class="mode-card mode-card-mixed" data-mode="mixed">
+          <div class="mode-icon">&#127922;</div>
           <h3>Mixed Challenge</h3>
-          <p>All modes combined – test yourself!</p>
+          <p>All modes combined</p>
+          <span class="mode-badge" id="badge-mixed">Go!</span>
         </button>
+      </div>
+
+      <div class="review-section">
+        <h3>&#128209; Review Queue</h3>
+        <p id="review-count">You have <strong>0</strong> words to review today.</p>
+        <button id="btn-review" class="btn-secondary" disabled>Start Review</button>
       </div>
     </section>
 
-    <!-- Game Screen -->
+    <!-- ==================== GAME SCREEN ==================== -->
     <section id="screen-game" class="screen">
       <div class="game-header">
-        <button id="btn-back" class="btn-ghost">← Menu</button>
+        <button id="btn-back" class="btn-ghost">&larr; Back</button>
         <div class="progress-bar">
           <div id="progress-fill" class="progress-fill"></div>
         </div>
         <div class="round-info">
           <span id="round-current">1</span>/<span id="round-total">10</span>
         </div>
+        <div id="timer-display" class="timer-display hidden">
+          <span id="timer-value">10</span>s
+        </div>
       </div>
 
-      <div class="game-card">
-        <div id="question-type" class="question-type">Vocabulary</div>
+      <div class="game-card" id="game-card">
+        <div class="game-card-top">
+          <div id="question-type" class="question-type">Vocabulary</div>
+          <div id="lives-display" class="lives-display"></div>
+        </div>
         <div id="question-prompt" class="question-prompt"></div>
         <div id="question-hint" class="question-hint"></div>
 
@@ -95,22 +143,40 @@
           <div id="feedback-icon" class="feedback-icon"></div>
           <div id="feedback-text" class="feedback-text"></div>
           <div id="feedback-explain" class="feedback-explain"></div>
-          <button id="btn-next" class="btn-primary">Next →</button>
+          <div class="feedback-actions">
+            <button id="btn-mark-hard" class="btn-small btn-outline" title="Mark this as difficult for more review">&#128204; Mark Hard</button>
+            <button id="btn-next" class="btn-primary">Next &rarr;</button>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Result Screen -->
+    <!-- ==================== MATCHING GAME SCREEN ==================== -->
+    <section id="screen-matching" class="screen">
+      <div class="game-header">
+        <button id="btn-back-matching" class="btn-ghost">&larr; Back</button>
+        <div class="progress-bar">
+          <div id="matching-progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="round-info">
+          <span id="matching-pairs-left">6</span> pairs left
+        </div>
+      </div>
+      <div class="matching-grid" id="matching-grid"></div>
+    </section>
+
+    <!-- ==================== RESULT SCREEN ==================== -->
     <section id="screen-result" class="screen">
       <div class="result-card">
-        <div id="result-emoji" class="result-emoji">🎉</div>
+        <div id="result-emoji" class="result-emoji">&#127881;</div>
         <h2 id="result-title">Sehr gut!</h2>
         <p id="result-score" class="result-score"></p>
         <div class="result-stats">
           <div><span id="result-correct">0</span><small>Correct</small></div>
           <div><span id="result-streak">0</span><small>Best Streak</small></div>
-          <div><span id="result-xp">0</span><small>XP Gained</small></div>
+          <div><span id="result-xp">0</span><small>XP Earned</small></div>
         </div>
+        <div id="result-achievements" class="result-achievements hidden"></div>
         <div class="result-actions">
           <button id="btn-again" class="btn-primary">Play Again</button>
           <button id="btn-home" class="btn-ghost">Back to Menu</button>
@@ -118,12 +184,12 @@
       </div>
     </section>
 
-    <!-- Game Over Screen -->
+    <!-- ==================== GAME OVER SCREEN ==================== -->
     <section id="screen-gameover" class="screen">
-      <div class="result-card">
-        <div class="result-emoji">💔</div>
+      <div class="result-card gameover-card">
+        <div class="result-emoji">&#128148;</div>
         <h2>Game Over!</h2>
-        <p>You ran out of lives. Don't worry – every mistake is a step forward!</p>
+        <p>You ran out of lives. Every mistake is a step forward!</p>
         <p id="gameover-score" class="result-score"></p>
         <div class="result-actions">
           <button id="btn-retry" class="btn-primary">Try Again</button>
@@ -132,10 +198,140 @@
       </div>
     </section>
 
+    <!-- ==================== DASHBOARD / STATS SCREEN ==================== -->
+    <section id="screen-stats" class="screen">
+      <div class="screen-header">
+        <button id="btn-stats-back" class="btn-ghost">&larr; Back</button>
+        <h2>&#128202; Progress Dashboard</h2>
+      </div>
+      <div class="stats-grid">
+        <div class="stats-card">
+          <div class="stats-card-icon">&#11088;</div>
+          <div class="stats-card-value" id="stats-level">1</div>
+          <div class="stats-card-label">Level</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-icon">&#10024;</div>
+          <div class="stats-card-value" id="stats-xp">0</div>
+          <div class="stats-card-label">Total XP</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-icon">&#128293;</div>
+          <div class="stats-card-value" id="stats-streak">0</div>
+          <div class="stats-card-label">Day Streak</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-icon">&#127942;</div>
+          <div class="stats-card-value" id="stats-games">0</div>
+          <div class="stats-card-label">Games Played</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-icon">&#9989;</div>
+          <div class="stats-card-value" id="stats-correct">0</div>
+          <div class="stats-card-label">Total Correct</div>
+        </div>
+        <div class="stats-card">
+          <div class="stats-card-icon">&#128175;</div>
+          <div class="stats-card-value" id="stats-accuracy">0%</div>
+          <div class="stats-card-label">Accuracy</div>
+        </div>
+      </div>
+      <div class="stats-section">
+        <h3>&#128197; Activity (Last 7 Days)</h3>
+        <div class="activity-chart" id="activity-chart"></div>
+      </div>
+      <div class="stats-section">
+        <h3>&#128161; Words Mastered by Mode</h3>
+        <div class="mastery-bars" id="mastery-bars"></div>
+      </div>
+      <div class="stats-section">
+        <h3>&#128204; Hardest Words</h3>
+        <div class="hard-words-list" id="hard-words-list">
+          <p class="text-dim">No hard words marked yet. Play some rounds!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ACHIEVEMENTS SCREEN ==================== -->
+    <section id="screen-achievements" class="screen">
+      <div class="screen-header">
+        <button id="btn-ach-back" class="btn-ghost">&larr; Back</button>
+        <h2>&#127942; Achievements</h2>
+      </div>
+      <div class="achievements-grid" id="achievements-grid"></div>
+    </section>
+
+    <!-- ==================== SETTINGS SCREEN ==================== -->
+    <section id="screen-settings" class="screen">
+      <div class="screen-header">
+        <button id="btn-settings-back" class="btn-ghost">&larr; Back</button>
+        <h2>&#9881; Settings</h2>
+      </div>
+      <div class="settings-panel">
+        <div class="setting-row">
+          <label for="setting-rounds">Questions per game:</label>
+          <select id="setting-rounds">
+            <option value="5">5</option>
+            <option value="10" selected>10</option>
+            <option value="15">15</option>
+            <option value="20">20</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="setting-lives">Lives:</label>
+          <select id="setting-lives">
+            <option value="3" selected>3 (Hard)</option>
+            <option value="5">5 (Normal)</option>
+            <option value="99">Unlimited (Chill)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="setting-timer">Speed Round timer (seconds):</label>
+          <select id="setting-timer">
+            <option value="5">5s (Hard)</option>
+            <option value="8">8s (Normal)</option>
+            <option value="12" selected>12s (Easy)</option>
+            <option value="15">15s</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="setting-daily-goal">Daily goal (games):</label>
+          <select id="setting-daily-goal">
+            <option value="3">3 games</option>
+            <option value="5" selected>5 games</option>
+            <option value="10">10 games</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <label for="setting-sound">Sound effects:</label>
+          <input type="checkbox" id="setting-sound" checked />
+        </div>
+        <div class="setting-row">
+          <label for="setting-tts">Text-to-Speech (Listening mode):</label>
+          <input type="checkbox" id="setting-tts" checked />
+        </div>
+        <div class="setting-row">
+          <label for="setting-hints">Show hints:</label>
+          <input type="checkbox" id="setting-hints" checked />
+        </div>
+        <div class="settings-danger">
+          <h4>Danger Zone</h4>
+          <button id="btn-reset" class="btn-danger">Reset All Progress</button>
+          <button id="btn-export" class="btn-outline">Export Data (JSON)</button>
+          <button id="btn-import" class="btn-outline">Import Data</button>
+          <input type="file" id="import-file" accept=".json" class="hidden" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="footer">
-      <small>Built for German learners · Tip: words like <em>der Hund</em>, <em>die Katze</em>, <em>das Haus</em> show the gender!</small>
+      <small>Deutsch Quest &middot; A2 / B1 / B2 German Learning &middot; Tip: <em>-ung</em> nouns are always feminine!</small>
     </footer>
   </div>
+
+  <!-- Toast notification container -->
+  <div id="toast-container" class="toast-container"></div>
 
   <script src="data.js"></script>
   <script src="game.js"></script>
