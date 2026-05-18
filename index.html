@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch Quest – A2 / B1 / B2 German Learning Game</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Header / HUD -->
+    <header class="hud">
+      <div class="hud-left">
+        <h1 class="logo">Deutsch <span>Quest</span></h1>
+      </div>
+      <div class="hud-right">
+        <div class="stat" title="Level"><span class="stat-icon">⭐</span><span id="stat-level">1</span></div>
+        <div class="stat" title="XP"><span class="stat-icon">✨</span><span id="stat-xp">0</span></div>
+        <div class="stat" title="Streak"><span class="stat-icon">🔥</span><span id="stat-streak">0</span></div>
+        <div class="stat" title="Lives"><span class="stat-icon">❤</span><span id="stat-lives">3</span></div>
+        <button id="btn-reset" class="btn-ghost" title="Reset progress">↺</button>
+      </div>
+    </header>
+
+    <!-- Home / Mode Selection -->
+    <section id="screen-home" class="screen active">
+      <div class="hero">
+        <h2>Willkommen! 🇩🇪</h2>
+        <p class="subtitle">Sharpen your German from A2 to B2 through quick, focused challenges.</p>
+      </div>
+
+      <div class="level-picker">
+        <label>Choose your level:</label>
+        <div class="level-buttons">
+          <button class="level-btn" data-level="A2">A2 – Elementary</button>
+          <button class="level-btn active" data-level="B1">B1 – Intermediate</button>
+          <button class="level-btn" data-level="B2">B2 – Upper-Intermediate</button>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card" data-mode="vocab">
+          <div class="mode-icon">📚</div>
+          <h3>Vocabulary</h3>
+          <p>Translate words from English to German.</p>
+        </button>
+        <button class="mode-card" data-mode="articles">
+          <div class="mode-icon">🏷️</div>
+          <h3>Articles</h3>
+          <p>der, die or das? Master noun genders.</p>
+        </button>
+        <button class="mode-card" data-mode="conjugation">
+          <div class="mode-icon">🔧</div>
+          <h3>Verb Conjugation</h3>
+          <p>Conjugate verbs across tenses & persons.</p>
+        </button>
+        <button class="mode-card" data-mode="cloze">
+          <div class="mode-icon">✍️</div>
+          <h3>Fill the Gap</h3>
+          <p>Complete sentences with the right word.</p>
+        </button>
+        <button class="mode-card" data-mode="sentence">
+          <div class="mode-icon">🧩</div>
+          <h3>Sentence Builder</h3>
+          <p>Arrange words to form correct sentences.</p>
+        </button>
+        <button class="mode-card" data-mode="mixed">
+          <div class="mode-icon">🎲</div>
+          <h3>Mixed Challenge</h3>
+          <p>All modes combined – test yourself!</p>
+        </button>
+      </div>
+    </section>
+
+    <!-- Game Screen -->
+    <section id="screen-game" class="screen">
+      <div class="game-header">
+        <button id="btn-back" class="btn-ghost">← Menu</button>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+        <div class="round-info">
+          <span id="round-current">1</span>/<span id="round-total">10</span>
+        </div>
+      </div>
+
+      <div class="game-card">
+        <div id="question-type" class="question-type">Vocabulary</div>
+        <div id="question-prompt" class="question-prompt"></div>
+        <div id="question-hint" class="question-hint"></div>
+
+        <div id="answer-area" class="answer-area"></div>
+
+        <div id="feedback" class="feedback hidden">
+          <div id="feedback-icon" class="feedback-icon"></div>
+          <div id="feedback-text" class="feedback-text"></div>
+          <div id="feedback-explain" class="feedback-explain"></div>
+          <button id="btn-next" class="btn-primary">Next →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Result Screen -->
+    <section id="screen-result" class="screen">
+      <div class="result-card">
+        <div id="result-emoji" class="result-emoji">🎉</div>
+        <h2 id="result-title">Sehr gut!</h2>
+        <p id="result-score" class="result-score"></p>
+        <div class="result-stats">
+          <div><span id="result-correct">0</span><small>Correct</small></div>
+          <div><span id="result-streak">0</span><small>Best Streak</small></div>
+          <div><span id="result-xp">0</span><small>XP Gained</small></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-again" class="btn-primary">Play Again</button>
+          <button id="btn-home" class="btn-ghost">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Over Screen -->
+    <section id="screen-gameover" class="screen">
+      <div class="result-card">
+        <div class="result-emoji">💔</div>
+        <h2>Game Over!</h2>
+        <p>You ran out of lives. Don't worry – every mistake is a step forward!</p>
+        <p id="gameover-score" class="result-score"></p>
+        <div class="result-actions">
+          <button id="btn-retry" class="btn-primary">Try Again</button>
+          <button id="btn-home2" class="btn-ghost">Back to Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <small>Built for German learners · Tip: words like <em>der Hund</em>, <em>die Katze</em>, <em>das Haus</em> show the gender!</small>
+    </footer>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
